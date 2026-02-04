@@ -2,161 +2,228 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>For Tania 💘</title>
+
 <style>
-    body {
-        height: 100vh;
-        margin: 0;
-        background: radial-gradient(circle at top, #ff758c, #ff7eb3);
-        display: flex;
-        justify-content: center;
-        align-items: center;
-        font-family: 'Segoe UI', sans-serif;
-        overflow: hidden;
-    }
+body {
+    height: 100vh;
+    margin: 0;
+    background: radial-gradient(circle at top, #ff758c, #ff7eb3);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: 'Segoe UI', sans-serif;
+    overflow: hidden;
+}
 
-    .card {
-        background: white;
-        padding: 45px;
-        border-radius: 25px;
-        text-align: center;
-        box-shadow: 0 20px 40px rgba(0,0,0,0.25);
-        z-index: 10;
-    }
+/* Card */
+.card {
+    background: white;
+    padding: 45px;
+    border-radius: 25px;
+    text-align: center;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.25);
+    z-index: 10;
+}
 
-    h1 {
-        color: #ff2f6e;
-        font-size: 32px;
-        margin-bottom: 30px;
-    }
+h1 {
+    color: #ff2f6e;
+    font-size: 30px;
+    margin-bottom: 30px;
+}
 
-    button {
-        padding: 14px 34px;
-        font-size: 18px;
-        border: none;
-        border-radius: 40px;
-        cursor: pointer;
-        transition: transform 0.2s;
-    }
+/* Buttons */
+button {
+    padding: 16px 36px;
+    font-size: 20px;
+    border: none;
+    border-radius: 40px;
+    cursor: pointer;
+    touch-action: manipulation;
+}
 
-    #yes {
-        background: #ff2f6e;
-        color: white;
-        margin-right: 20px;
-    }
+#yes {
+    background: #ff2f6e;
+    color: white;
+    margin-right: 20px;
+}
 
-    #yes:hover {
-        transform: scale(1.1);
-    }
+#yes:hover {
+    transform: scale(1.1);
+}
 
-    #no {
-        background: #e0e0e0;
-        position: absolute;
-    }
+/* Tempting NO button */
+#no {
+    background: linear-gradient(135deg, #ffd166, #ff9f1c);
+    color: #000;
+    font-weight: bold;
+    position: absolute;
+    animation: pulse 1.2s infinite;
+}
 
-    .surprise {
-        display: none;
-        text-align: center;
-        color: white;
-        font-size: 32px;
-        animation: pop 1s ease;
-        z-index: 10;
-    }
+@keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.15); }
+    100% { transform: scale(1); }
+}
 
-    .small {
-        font-size: 22px;
-        margin-top: 15px;
-    }
+/* Surprise text */
+.surprise {
+    display: none;
+    text-align: center;
+    color: white;
+    font-size: 32px;
+    animation: pop 1s ease;
+    z-index: 10;
+}
 
-    @keyframes pop {
-        0% { transform: scale(0); }
-        100% { transform: scale(1); }
-    }
+.small {
+    font-size: 22px;
+    margin-top: 15px;
+}
 
-    .heart {
-        position: absolute;
-        font-size: 20px;
-        animation: float 4s linear infinite;
-        opacity: 0.8;
-    }
+@keyframes pop {
+    0% { transform: scale(0); }
+    100% { transform: scale(1); }
+}
 
-    @keyframes float {
-        0% { transform: translateY(100vh); opacity: 0; }
-        20% { opacity: 1; }
-        100% { transform: translateY(-10vh); opacity: 0; }
-    }
+/* Floating hearts */
+.heart {
+    position: absolute;
+    font-size: 20px;
+    animation: float 4s linear infinite;
+    opacity: 0.8;
+}
+
+@keyframes float {
+    0% { transform: translateY(100vh); opacity: 0; }
+    20% { opacity: 1; }
+    100% { transform: translateY(-10vh); opacity: 0; }
+}
+
+/* Dancing emojis */
+.dancers {
+    position: absolute;
+    top: 65%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    display: none;
+    gap: 40px;
+    font-size: 48px;
+}
+
+.dancer {
+    animation: dance 1s infinite ease-in-out;
+}
+
+.dancer:nth-child(2) {
+    animation-delay: 0.2s;
+}
+
+@keyframes dance {
+    0% { transform: rotate(0deg) translateY(0); }
+    25% { transform: rotate(10deg) translateY(-10px); }
+    50% { transform: rotate(0deg) translateY(0); }
+    75% { transform: rotate(-10deg) translateY(-10px); }
+    100% { transform: rotate(0deg) translateY(0); }
+}
+
+/* Mobile tweaks */
+@media (max-width: 480px) {
+    h1 { font-size: 26px; }
+    .surprise { font-size: 26px; }
+    .small { font-size: 18px; }
+}
 </style>
 </head>
+
 <body>
 
 <div class="card" id="card">
     <h1>Tania, will you be my Valentine? 💘</h1>
     <button id="yes">Yes 💖</button>
-    <button id="no">No 🙃</button>
+    <button id="no">No 😈</button>
 </div>
 
 <div class="surprise" id="surprise">
-    💕 Tania said YES 💕  
+    💕 Tania said YES 💕
     <div class="small">
-        Looks like BTS won’t be the only thing stealing your heart today 😌❤️
+        Looks like BTS won’t be the only thing stealing your heart 😌💜
     </div>
 </div>
 
-<!-- Hidden BTS YouTube player -->
-<iframe id="btsPlayer"
-    width="0"
-    height="0"
-    src=""
-    frameborder="0"
-    allow="autoplay">
-</iframe>
+<div class="dancers" id="dancers">
+    <div class="dancer">💜</div>
+    <div class="dancer">💜</div>
+</div>
+
+<!-- BTS Song (Butter) -->
+<iframe id="btsPlayer" width="0" height="0" frameborder="0" allow="autoplay"></iframe>
 
 <script>
-    const noBtn = document.getElementById("no");
-    const yesBtn = document.getElementById("yes");
-    const card = document.getElementById("card");
-    const surprise = document.getElementById("surprise");
-    const btsPlayer = document.getElementById("btsPlayer");
+const noBtn = document.getElementById("no");
+const yesBtn = document.getElementById("yes");
+const card = document.getElementById("card");
+const surprise = document.getElementById("surprise");
+const dancers = document.getElementById("dancers");
+const btsPlayer = document.getElementById("btsPlayer");
 
-    let noCount = 0;
+let noCount = 0;
+let noActivated = false;
 
-    noBtn.addEventListener("mouseover", () => {
-        noCount++;
+/* NO button logic */
+function moveNoButton() {
+    noCount++;
 
-        const x = Math.random() * (window.innerWidth - 100);
-        const y = Math.random() * (window.innerHeight - 50);
-        noBtn.style.left = x + "px";
-        noBtn.style.top = y + "px";
-
-        noBtn.style.transform = `scale(${Math.max(0.6, 1 - noCount * 0.05)})`;
-
-        if (noCount > 5) {
-            noBtn.innerText = "Tania pls 😭";
-        }
-    });
-
-    yesBtn.addEventListener("click", () => {
-        card.style.display = "none";
-        surprise.style.display = "block";
-
-        // BTS song (example: BTS – Butter)
-        btsPlayer.src = "https://www.youtube.com/embed/WMweEpGlu_U?autoplay=1";
-
-        startHearts();
-    });
-
-    function startHearts() {
-        setInterval(() => {
-            const heart = document.createElement("div");
-            heart.className = "heart";
-            heart.innerHTML = "❤️";
-            heart.style.left = Math.random() * 100 + "vw";
-            heart.style.fontSize = Math.random() * 20 + 15 + "px";
-            document.body.appendChild(heart);
-
-            setTimeout(() => heart.remove(), 4000);
-        }, 200);
+    if (!noActivated) {
+        noBtn.innerText = "😈 Nope!";
+        noBtn.style.animation = "none";
+        noActivated = true;
+        return;
     }
+
+    const maxX = window.innerWidth - noBtn.offsetWidth - 20;
+    const maxY = window.innerHeight - noBtn.offsetHeight - 20;
+
+    const x = Math.random() * maxX;
+    const y = Math.random() * maxY;
+
+    noBtn.style.left = x + "px";
+    noBtn.style.top = y + "px";
+
+    noBtn.style.transform = `scale(${Math.max(0.6, 1 - noCount * 0.05)})`;
+
+    if (noCount > 5) {
+        noBtn.innerText = "Just say YES 😭";
+    }
+}
+
+noBtn.addEventListener("click", moveNoButton);
+noBtn.addEventListener("touchstart", moveNoButton);
+
+/* YES logic */
+yesBtn.addEventListener("click", () => {
+    card.style.display = "none";
+    surprise.style.display = "block";
+    dancers.style.display = "flex";
+    btsPlayer.src = "https://www.youtube.com/embed/WMweEpGlu_U?autoplay=1";
+    startHearts();
+});
+
+/* Hearts */
+function startHearts() {
+    setInterval(() => {
+        const heart = document.createElement("div");
+        heart.className = "heart";
+        heart.innerHTML = "❤️";
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.fontSize = Math.random() * 20 + 15 + "px";
+        document.body.appendChild(heart);
+
+        setTimeout(() => heart.remove(), 4000);
+    }, 200);
+}
 </script>
 
 </body>
